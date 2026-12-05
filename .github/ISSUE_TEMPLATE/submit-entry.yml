@@ -16,7 +16,10 @@ body:
     id: category
     attributes:
       label: Category
-      description: Which section should this entry be placed under? (e.g., Datasets, Simulation, Hardware & Mechanical, Curricula & Educator Guides)
+      description: |
+        Which section should this entry be placed under?
+        - **Intermediate & Autonomous:** `Autonomy & Navigation`, `Datasets`, `Simulation`, `Perception & Acoustics`, `Hardware & Mechanical`, `Full-Stack Team Repositories`
+        - **Introductory:** `Curricula & Educator Guides`, `Hardware, CAD & 3D Prints`, `Electronics & Controls`, `Team & Competition Resources`
     validations:
       required: true
   - type: input
@@ -43,20 +46,31 @@ body:
     id: license
     attributes:
       label: SPDX License ID
-      description: e.g., MIT, Apache-2.0, GPL-3.0-only, CC-BY-4.0
+      description: e.g., MIT, Apache-2.0, GPL-3.0-only, CC-BY-4.0 (or Unlicensed / Proprietary)
     validations:
       required: true
   - type: input
     id: contributor
     attributes:
-      label: Team Contributor
-      description: Team or organization name (and optional URL)
+      label: Contributor
+      description: Individual, team, or organization name (e.g., `Jane Doe`, `Example AUV`, or `[Example AUV](https://github.com/example-auv)`)
     validations:
       required: true
   - type: input
     id: tags
     attributes:
-      label: Tags (1 to 4 from CONTRIBUTING.md)
+      label: Tags (1 to 4)
+      description: |
+        Comma-separated list of 1–4 lowercase tags from the allowlist:
+        - **Competitions:** `seaperch`, `seaglide`, `robosub`, `roboboat`, `robotx`, `suas`, `igvc`, `general`
+        - **Resource Type:** `dataset`, `simulation`, `perception`, `autonomy`, `acoustics`, `hardware`, `cad`, `curriculum`, `team-repo`
+        - **Tech Stack:** `ros2`, `ros1`, `gazebo`, `ardupilot`, `px4`, `opencv`, `yolo`
       placeholder: robosub, dataset, acoustics
     validations:
       required: true
+  - type: checkboxes
+    id: third_party
+    attributes:
+      label: Attribution Check
+      options:
+        - label: This submission is for a resource not created by myself or my organization

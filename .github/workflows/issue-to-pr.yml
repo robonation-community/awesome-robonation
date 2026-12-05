@@ -1,0 +1,68 @@
+name: Issue to PR
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  create-pr:
+    if: contains(github.event.issue.labels.*.name, 'entry-submission') || contains(github.event.issue.labels.*.name, 'kudos')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SPDX validator
+        run: pip install license-expression
+
+      - name: Parse issue and update division file
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          OUT_DIR: /tmp
+        run: python .github/scripts/issue_to_pr.py
+
+      - name: Run entry validator
+        id: validate
+        continue-on-error: true
+        run: |
+          if output=$(python .github/scripts/validate_entries.py 2>&1); then
+            echo "### Validation" >> /tmp/pr_body.md
+            echo "✅ $output" >> /tmp/pr_body.md
+          else
+            {
+              echo "### Validation"
+              echo "⚠️ Validator reported issues for a moderator to review:"
+              echo '```text'
+              echo "$output"
+              echo '```'
+            } >> /tmp/pr_body.md
+          fi
+
+      - name: Create branch and open Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: issue-${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH_NAME"
+          git add awesome-introductory.md awesome-autonomous.md
+          git commit --allow-empty -m "Process issue #$ISSUE_NUMBER"
+          git push -u origin "$BRANCH_NAME"
+          PR_TITLE=$(cat /tmp/pr_title.txt)
+          PR_URL=$(gh pr create --title "$PR_TITLE" --body-file /tmp/pr_body.md --base main --head "$BRANCH_NAME")
+          gh issue comment "$ISSUE_NUMBER" --body "Thanks for your submission! Opened $PR_URL for moderator review."
