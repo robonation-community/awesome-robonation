@@ -33,7 +33,7 @@ Resources for RoboSub, RoboBoat, RobotX, SUAS, IGVC, and cross-competition auton
 
 ## Hardware & Mechanical
 
-<!-- Add entries in alphabetical order. -->
+- **[BlueBoat-compatible Propeller Shroud](https://www.printables.com/model/1777720-blueboat-compatible-propeller-shroud)** — Propeller shroud compatible with the Blue Robotics BlueBoat, originally designed for the RoboBoat 2026 competition. (`CC-BY-SA-4.0` · by [Marine Robotics Group at Georgia Tech](https://gt-mrg.org) · `roboboat` `robotx` `hardware`)
 
 ## Full-Stack Team Repositories
 
