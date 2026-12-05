@@ -6,10 +6,10 @@ Resources for SeaPerch, SeaGlide, and other K-12 student/educator robotics progr
 
 ## Contents
 
-* [Curricula & Educator Guides](#curricula--educator-guides)
-* [Hardware, CAD & 3D Prints](#hardware-cad--3d-prints)
-* [Electronics & Controls](#electronics--controls)
-* [Team & Competition Resources](#team--competition-resources)
+- [Curricula & Educator Guides](#curricula--educator-guides)
+- [Hardware, CAD & 3D Prints](#hardware-cad--3d-prints)
+- [Electronics & Controls](#electronics--controls)
+- [Team & Competition Resources](#team--competition-resources)
 
 ---
 

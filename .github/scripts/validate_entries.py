@@ -43,7 +43,7 @@ def load_allowed_tags(contributing_path: Path) -> set[str]:
             continue
         if in_section and line.startswith("## "):
             break
-        if in_section and line.lstrip().startswith("*"):
+        if in_section and line.lstrip().startswith(("* ", "- ")):
             tags.update(TAG_RE.findall(line))
 
     if not tags:
@@ -104,7 +104,7 @@ def validate_file(path: Path, allowed_tags: set[str], licensing: object | None) 
             if not match:
                 errors.append(
                     f"{rel}:{lineno}: entry does not match expected format: "
-                    "`* **[Name](url)** — Description. (`SPDX` · by Contributor · `tag1`)`"
+                    "`- **[Name](url)** — Description. (`SPDX` · by Contributor · `tag1`)`"
                 )
                 i += 1
                 continue

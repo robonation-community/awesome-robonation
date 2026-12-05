@@ -21,7 +21,7 @@ Every entry includes:
 
 Example:
 
-* **[Example Hydrophone Dataset](https://example.com)** — Labeled underwater pinger recordings from competition runs. (`CC-BY-4.0` · by [Example AUV](https://example.com) · `robosub` `dataset` `acoustics`)
+- **[Example Hydrophone Dataset](https://example.com)** — Labeled underwater pinger recordings from competition runs. (`CC-BY-4.0` · by [Example AUV](https://example.com) · `robosub` `dataset` `acoustics`)
   <details><summary>Used by 2 teams</summary>
 
   - [Team Alpha](https://example.com) (RoboSub '25) — Used for pinger localization pre-training

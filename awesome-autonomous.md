@@ -6,12 +6,12 @@ Resources for RoboSub, RoboBoat, RobotX, SUAS, IGVC, and cross-competition auton
 
 ## Contents
 
-* [Autonomy & Navigation](#autonomy--navigation)
-* [Datasets](#datasets)
-* [Simulation](#simulation)
-* [Perception & Acoustics](#perception--acoustics)
-* [Hardware & Mechanical](#hardware--mechanical)
-* [Full-Stack Team Repositories](#full-stack-team-repositories)
+- [Autonomy & Navigation](#autonomy--navigation)
+- [Datasets](#datasets)
+- [Simulation](#simulation)
+- [Perception & Acoustics](#perception--acoustics)
+- [Hardware & Mechanical](#hardware--mechanical)
+- [Full-Stack Team Repositories](#full-stack-team-repositories)
 
 ---
 
