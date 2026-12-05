@@ -1,0 +1,25 @@
+name: Validate Entries
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SPDX validator
+        run: pip install license-expression
+
+      - name: Validate entry format, SPDX licenses, tags, and kudos blocks
+        run: python .github/scripts/validate_entries.py

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use resources listed in this index in your competition entry or technical report, please cite this repository and the individual resources you used."
+title: "Awesome RoboNation Resources"
+type: dataset
+authors:
+  - name: "The Awesome RoboNation List Contributors"
+repository-code: "https://github.com/robonation-community/awesome-robonation"
+license: CC0-1.0

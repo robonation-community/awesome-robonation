@@ -1,0 +1,44 @@
+name: Add Team Kudos / Citation
+description: Endorse a listed resource that your team has used in competition or testing.
+title: "[Kudos]: "
+labels: ["kudos"]
+body:
+  - type: dropdown
+    id: division
+    attributes:
+      label: Division
+      options:
+        - Intermediate & Autonomous (awesome-autonomous.md)
+        - Introductory (awesome-introductory.md)
+    validations:
+      required: true
+  - type: input
+    id: entry_name
+    attributes:
+      label: Listed Entry Name
+      description: Exact name of the entry in awesome-robonation.
+    validations:
+      required: true
+  - type: input
+    id: team_name
+    attributes:
+      label: Your Team Name
+    validations:
+      required: true
+  - type: input
+    id: team_url
+    attributes:
+      label: Team URL (optional)
+      placeholder: https://github.com/your-team
+  - type: input
+    id: competition_year
+    attributes:
+      label: Competition & Year
+      placeholder: RoboSub '25
+    validations:
+      required: true
+  - type: input
+    id: note
+    attributes:
+      label: Short Usage Note (optional)
+      placeholder: Used for pinger localization pre-training

@@ -1,0 +1,62 @@
+name: Submit an Entry
+description: Propose a new project, dataset, hardware design, or curriculum for awesome-robonation.
+title: "[Entry]: "
+labels: ["entry-submission"]
+body:
+  - type: dropdown
+    id: division
+    attributes:
+      label: Division
+      options:
+        - Intermediate & Autonomous (awesome-autonomous.md)
+        - Introductory (awesome-introductory.md)
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: Which section should this entry be placed under? (e.g., Datasets, Simulation, Hardware & Mechanical, Curricula & Educator Guides)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Project / Resource Name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Resource URL
+      placeholder: https://github.com/team/project
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short Description
+      description: One concise, objective sentence describing what this provides.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: SPDX License ID
+      description: e.g., MIT, Apache-2.0, GPL-3.0-only, CC-BY-4.0
+    validations:
+      required: true
+  - type: input
+    id: contributor
+    attributes:
+      label: Team Contributor
+      description: Team or organization name (and optional URL)
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (1 to 4 from CONTRIBUTING.md)
+      placeholder: robosub, dataset, acoustics
+    validations:
+      required: true
