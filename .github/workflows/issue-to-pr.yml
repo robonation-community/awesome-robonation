@@ -2,7 +2,7 @@ name: Issue to PR
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, labeled, reopened]
 
 permissions:
   contents: write
