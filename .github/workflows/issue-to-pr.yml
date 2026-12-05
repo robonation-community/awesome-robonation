@@ -2,7 +2,7 @@ name: Issue to PR
 
 on:
   issues:
-    types: [opened, labeled, reopened]
+    types: [opened]
 
 permissions:
   contents: write
@@ -11,17 +11,7 @@ permissions:
 
 jobs:
   create-pr:
-    if: |
-      (github.event.action == 'opened' && (
-        contains(github.event.issue.labels.*.name, 'entry-submission') ||
-        contains(github.event.issue.labels.*.name, 'kudos') ||
-        startsWith(github.event.issue.title, '[Entry]:') ||
-        startsWith(github.event.issue.title, '[Kudos]:')
-      )) ||
-      (github.event.action == 'labeled' && (
-        github.event.label.name == 'entry-submission' ||
-        github.event.label.name == 'kudos'
-      ))
+    if: contains(github.event.issue.body, '### Division') && (contains(github.event.issue.body, '### Project / Resource Name') || contains(github.event.issue.body, '### Listed Entry Name'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
