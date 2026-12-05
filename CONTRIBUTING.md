@@ -9,7 +9,19 @@ Entries from competition-specific resources are expected to be contributed by re
 ## Ways to Contribute
 
 1. **Pull Request** — Edit `awesome-autonomous.md` or `awesome-introductory.md` directly using the entry format below.
-2. **GitHub Issue** — Use the **Submit an Entry** or **Add Team Kudos** issue forms if you prefer not to open a PR.
+2. **GitHub Issue** — Use the [Submit an Entry or Add Team Kudos issue forms](https://github.com/robonation-community/awesome-robonation/issues/new/choose) if you prefer not to open a PR.
+
+   <details><summary>Step-by-step guide with screenshots (No Git required)</summary>
+
+   1. Click the **Issues** tab at the top of the repository, then click **New issue**.
+
+      ![Click Issues and New issue](.github/assets/contributing-part1.png)
+
+   2. Click **Get started** next to **Submit an Entry** (or **Add Team Kudos**), fill out the form, and click **Submit new issue**.
+
+      ![Choose an issue template](.github/assets/contributing-part2.png)
+
+   </details>
 
 ## Entry Format
 
