@@ -189,7 +189,7 @@ Submitted by @{issue_author} via the **Submit an Entry** issue form.
 - [ ] Link resolves and is not a duplicate of an existing entry
 - [ ] License matches the upstream repository/resource and uses a valid SPDX ID
 - [ ] Contributor attribution is accurate (and third-party status verified if checked)
-- [ ] Uses 1–4 valid tags from the allowlist in `CONTRIBUTING.md`
+- [ ] Uses 1–4 lowercase tags (< 20 characters each)
 - [ ] Description is concise, objective, and accurate
 """
     return pr_title, pr_body

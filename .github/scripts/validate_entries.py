@@ -13,7 +13,6 @@ except ImportError:  # pragma: no cover - fallback when run outside CI venv
     get_spdx_licensing = None
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CONTRIBUTING_PATH = REPO_ROOT / "CONTRIBUTING.md"
 DIVISION_FILES = [
     REPO_ROOT / "awesome-introductory.md",
     REPO_ROOT / "awesome-autonomous.md",
@@ -23,32 +22,14 @@ SPECIAL_LICENSES = {"Unlicensed", "Proprietary"}
 
 ENTRY_RE = re.compile(
     r"^[-*]\s+\*\*\[([^\]]+)\]\((https?://[^\s)]+)\)\*\*\s+—\s+(.+?)\s+"
-    r"\(`([^`]+)`\s+·\s+by\s+(.+?)\s+·\s+((?:`[a-z0-9-]+`\s*)+)\)$"
+    r"\(`([^`]+)`\s+·\s+by\s+(.+?)\s+·\s+((?:`[^`]+`\s*)+)\)$"
 )
-TAG_RE = re.compile(r"`([a-z0-9-]+)`")
+TAG_RE = re.compile(r"`([^`]+)`")
+VALID_TAG_RE = re.compile(r"^[a-z0-9-]+$")
+MAX_TAG_LENGTH = 19
 DETAILS_OPEN_RE = re.compile(r"^\s*<details>\s*<summary>Used by (\d+) teams?</summary>\s*$")
 DETAILS_CLOSE_RE = re.compile(r"^\s*</details>\s*$")
 CITATION_BULLET_RE = re.compile(r"^\s+[-*]\s+.+$")
-
-
-def load_allowed_tags(contributing_path: Path) -> set[str]:
-    """Parse allowed tags from the '## Allowed Tags' section of CONTRIBUTING.md."""
-    text = contributing_path.read_text(encoding="utf-8")
-    in_section = False
-    tags: set[str] = set()
-
-    for line in text.splitlines():
-        if line.startswith("## Allowed Tags"):
-            in_section = True
-            continue
-        if in_section and line.startswith("## "):
-            break
-        if in_section and line.lstrip().startswith(("* ", "- ")):
-            tags.update(TAG_RE.findall(line))
-
-    if not tags:
-        raise RuntimeError(f"No allowed tags found in {contributing_path}")
-    return tags
 
 
 def validate_license(license_id: str, licensing: object | None) -> str | None:
@@ -64,7 +45,7 @@ def validate_license(license_id: str, licensing: object | None) -> str | None:
     return None
 
 
-def validate_file(path: Path, allowed_tags: set[str], licensing: object | None) -> list[str]:
+def validate_file(path: Path, licensing: object | None) -> list[str]:
     """Validate all entries and kudos blocks in a division Markdown file."""
     errors: list[str] = []
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -125,9 +106,13 @@ def validate_file(path: Path, allowed_tags: set[str], licensing: object | None) 
             tags = TAG_RE.findall(tags_raw)
             if not (1 <= len(tags) <= 4):
                 errors.append(f"{rel}:{lineno}: expected 1-4 tags, found {len(tags)}")
-            unknown = [t for t in tags if t not in allowed_tags]
-            if unknown:
-                errors.append(f"{rel}:{lineno}: unknown tag(s): {', '.join(unknown)}")
+            for tag in tags:
+                if len(tag) > MAX_TAG_LENGTH:
+                    errors.append(f"{rel}:{lineno}: tag '{tag}' must be under 20 characters")
+                if not VALID_TAG_RE.match(tag):
+                    errors.append(
+                        f"{rel}:{lineno}: tag '{tag}' must be all lowercase (letters, digits, or hyphens)"
+                    )
 
             # Check optional <details> kudos block immediately following the entry
             if i + 1 < len(lines) and "<details>" in lines[i + 1]:
@@ -177,18 +162,17 @@ def validate_file(path: Path, allowed_tags: set[str], licensing: object | None) 
 
 
 def main() -> int:
-    allowed_tags = load_allowed_tags(CONTRIBUTING_PATH)
     licensing = get_spdx_licensing() if get_spdx_licensing else None
 
     all_errors: list[str] = []
     for path in DIVISION_FILES:
-        all_errors.extend(validate_file(path, allowed_tags, licensing))
+        all_errors.extend(validate_file(path, licensing))
 
     if all_errors:
         print("Validation failed:\n" + "\n".join(f"  - {e}" for e in all_errors), file=sys.stderr)
         return 1
 
-    print(f"All checks passed ({len(DIVISION_FILES)} division files, {len(allowed_tags)} allowed tags).")
+    print(f"All checks passed ({len(DIVISION_FILES)} division files).")
     return 0
 
 

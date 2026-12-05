@@ -61,7 +61,7 @@ body:
     attributes:
       label: Tags (1 to 4)
       description: |
-        Comma-separated list of 1–4 lowercase tags from the allowlist:
+        Comma-separated list of 1–4 lowercase tags (under 20 characters each). Suggested tags:
         - **Competitions:** `seaperch`, `seaglide`, `robosub`, `roboboat`, `robotx`, `suas`, `igvc`, `general`
         - **Resource Type:** `dataset`, `simulation`, `perception`, `autonomy`, `acoustics`, `hardware`, `cad`, `curriculum`, `team-repo`
         - **Tech Stack:** `ros2`, `ros1`, `gazebo`, `ardupilot`, `px4`, `opencv`, `yolo`
