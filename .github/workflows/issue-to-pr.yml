@@ -2,7 +2,7 @@ name: Issue to PR
 
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
 
 permissions:
   contents: write
@@ -11,30 +11,56 @@ permissions:
 
 jobs:
   create-pr:
-    if: contains(github.event.issue.labels.*.name, 'entry-submission') || contains(github.event.issue.labels.*.name, 'kudos')
+    if: |
+      (github.event.action == 'opened' && (
+        contains(github.event.issue.labels.*.name, 'entry-submission') ||
+        contains(github.event.issue.labels.*.name, 'kudos') ||
+        startsWith(github.event.issue.title, '[Entry]:') ||
+        startsWith(github.event.issue.title, '[Kudos]:')
+      )) ||
+      (github.event.action == 'labeled' && (
+        github.event.label.name == 'entry-submission' ||
+        github.event.label.name == 'kudos'
+      ))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if PR branch already exists
+        id: branch_check
+        env:
+          BRANCH_NAME: issue-${{ github.event.issue.number }}
+        run: |
+          if [ -n "$(git ls-remote --heads origin "$BRANCH_NAME")" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: steps.branch_check.outputs.exists == 'false'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install SPDX validator
+        if: steps.branch_check.outputs.exists == 'false'
         run: pip install license-expression
 
       - name: Parse issue and update division file
+        if: steps.branch_check.outputs.exists == 'false'
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
           OUT_DIR: /tmp
         run: python .github/scripts/issue_to_pr.py
 
       - name: Run entry validator
+        if: steps.branch_check.outputs.exists == 'false'
         id: validate
         continue-on-error: true
         run: |
@@ -52,6 +78,7 @@ jobs:
           fi
 
       - name: Create branch and open Pull Request
+        if: steps.branch_check.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH_NAME: issue-${{ github.event.issue.number }}

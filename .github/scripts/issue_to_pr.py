@@ -236,6 +236,7 @@ Submitted by @{issue_author} via the **Add Team Kudos** issue form.
 def main() -> int:
     issue_body = os.environ["ISSUE_BODY"]
     issue_labels = os.environ.get("ISSUE_LABELS", "")
+    issue_title = os.environ.get("ISSUE_TITLE", "")
     issue_num = os.environ["ISSUE_NUMBER"]
     issue_author = os.environ["ISSUE_AUTHOR"]
     out_dir = Path(os.environ.get("OUT_DIR", "/tmp"))
@@ -243,9 +244,9 @@ def main() -> int:
     sections = parse_issue_form(issue_body)
     labels = {lbl.strip() for lbl in issue_labels.split(",") if lbl.strip()}
 
-    if "entry-submission" in labels:
+    if "entry-submission" in labels or issue_title.startswith("[Entry]:") or "Project / Resource Name" in sections:
         pr_title, pr_body = handle_entry_submission(sections, issue_num, issue_author)
-    elif "kudos" in labels:
+    elif "kudos" in labels or issue_title.startswith("[Kudos]:") or "Listed Entry Name" in sections:
         pr_title, pr_body = handle_kudos_submission(sections, issue_num, issue_author)
     else:
         print(f"Skipping issue #{issue_num}: unsupported labels {labels}", file=sys.stderr)
