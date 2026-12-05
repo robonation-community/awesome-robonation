@@ -26,6 +26,11 @@ Resources for RoboSub, RoboBoat, RobotX, SUAS, IGVC, and cross-competition auton
 ## Simulation
 
 - **[gz-maritime](https://github.com/HonuRobotics/gz-maritime)** — Official VRX competition maritime plugin for Gazebo (`Apache-2.0` · by Honu Robotics · `robotx` `simulation` `gazebo`)
+  <details><summary>Used by 1 team</summary>
+
+  - [Marine Robotics Group at Georgia Tech](https://gt-mrg.org) (RoboSub '27)
+
+  </details>
 
 ## Perception & Acoustics
 
