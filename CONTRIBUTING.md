@@ -49,17 +49,15 @@ If the project has team kudos / "Used By" citations, add a collapsible `<details
 - **Short Description:** Keep it objective and concise (1 sentence).
 - **License Info:** Must include a valid [SPDX License ID](https://spdx.org/licenses/) (e.g., `MIT`, `Apache-2.0`, `GPL-3.0-only`, `CC-BY-4.0`, `CERN-OHL-S-2.0`). Use `Unlicensed` or `Proprietary` only if the resource explicitly states it has no open license.
 - **Team Contributor:** Credit the individual, team, school, or organization that authored or contributed the resource.
-- **Tag Limit:** Use **1 to 4 tags** chosen strictly from the [Allowed Tags](#allowed-tags) list below.
+- **Tag Limit:** Use **1 to 4 lowercase tags**, each under 20 characters (see [Suggested Tags](#suggested-tags) below).
 
-## Allowed Tags
+## Suggested Tags
 
-To keep filtering consistent, only use tags from these three groups (all lowercase):
+To keep filtering consistent, use these common tags when they apply (or add your own lowercase tag under 20 characters):
 
 - **Competitions:** `seaperch`, `seaglide`, `robosub`, `roboboat`, `robotx`, `suas`, `igvc`, `general`
 - **Resource Type:** `dataset`, `simulation`, `perception`, `autonomy`, `acoustics`, `hardware`, `cad`, `curriculum`, `team-repo`
 - **Tech Stack (optional):** `ros2`, `ros1`, `gazebo`, `ardupilot`, `px4`, `opencv`, `yolo`
-
-*(Need a new tag added to the allowlist? Mention it in your PR or open an issue for moderators to review.)*
 
 ## Adding Team Kudos / Citations
 
@@ -74,6 +72,6 @@ Moderators verify each submission before merging:
 - [ ] Link resolves and is not a duplicate of an existing entry.
 - [ ] License matches the upstream repository/resource and uses an SPDX ID.
 - [ ] Team contributor attribution is accurate.
-- [ ] Uses 1–4 valid tags from the allowlist.
+- [ ] Uses 1–4 lowercase tags (< 20 characters each).
 - [ ] Kudos citations represent genuine team usage.
 - [ ] The entry does not make use of resources created by others without proper attribution or licensing.

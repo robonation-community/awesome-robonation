@@ -16,7 +16,7 @@ Every entry includes:
 - **Short Description** — Concise summary of what it does or provides.
 - **License** — Valid [SPDX License ID](https://spdx.org/licenses/) (e.g., `MIT`, `Apache-2.0`, `CC-BY-4.0`, `GPL-3.0-only`).
 - **Contributor** — The individual, team, or organization that created or submitted it.
-- **Tags** — Up to **4 tags** from the [controlled tag list](CONTRIBUTING.md#allowed-tags).
+- **Tags** — **1 to 4 lowercase tags** (< 20 characters each; see [suggested tags](CONTRIBUTING.md#suggested-tags)).
 - **Kudos / Used By (optional)** — Expandable `<details>` list of teams that have used the resource in competition or testing.
 
 Example:
