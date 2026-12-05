@@ -34,7 +34,7 @@ Example:
 
 If you use resources listed on this page in your competition entry, please cite both this index and the individual resources you used in your technical report.
 
-You can copy an APA or BibTeX citation directly from GitHub's **"Cite this repository"** button in the sidebar.
+You can copy an APA or BibTeX citation directly from GitHub's **"Cite this repository"** button in the sidebar (powered by [CITATION.cff](CITATION.cff)).
 
 ## Contributing & Moderation
 

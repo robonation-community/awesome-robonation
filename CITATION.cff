@@ -3,6 +3,6 @@ message: "If you use resources listed in this index in your competition entry or
 title: "Awesome RoboNation Resources"
 type: dataset
 authors:
-  - name: "The Awesome RoboNation List Contributors"
+  - name: "The awesome-robonation List Contributors"
 repository-code: "https://github.com/robonation-community/awesome-robonation"
 license: CC0-1.0
