@@ -32,6 +32,7 @@ Resources for RoboSub, RoboBoat, RobotX, SUAS, IGVC, and cross-competition auton
   - [Marine Robotics Group at Georgia Tech](https://gt-mrg.org) (RoboSub '27)
 
   </details>
+- **[holybro_models](https://github.com/HonuRobotics/holybro_models)** — ROS 2 / Gazebo Sim packages for Holybro vehicles (`Apache-2.0` · by Honu Robotics · `ros2` `gazebo` `simulation` `robotx`)
 
 ## Perception & Acoustics
 
