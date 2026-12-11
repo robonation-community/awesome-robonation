@@ -25,6 +25,7 @@ Resources for RoboSub, RoboBoat, RobotX, SUAS, IGVC, and cross-competition auton
 
 ## Simulation
 
+- **[Blue Robotics ROS 2 / Gazebo Models](https://github.com/HonuRobotics/bluerobotics_models)** — Official VRX competition Blue Robotics models for ROS 2 / Gazebo (`Apache-2.0` · by Honu Robotics · `ros2` `gazebo` `simulation` `robotx`)
 - **[gz-maritime](https://github.com/HonuRobotics/gz-maritime)** — Official VRX competition maritime plugin for Gazebo (`Apache-2.0` · by Honu Robotics · `robotx` `simulation` `gazebo`)
   <details><summary>Used by 1 team</summary>
 
